@@ -6,6 +6,7 @@
 */
 
 import { Button } from "@/components/ui/button";
+import Mascot from "@/components/Mascot";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -16,7 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { motion } from "framer-motion";
-import { ArrowLeft, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useState } from "react";
 import { useLocation } from "wouter";
 
@@ -92,25 +93,6 @@ export default function Checkout() {
       <div className="absolute bottom-20 right-10 w-32 h-32 border-2 border-accent/10 -rotate-12 rounded-2xl" />
 
       <div className="relative z-10">
-        {/* Header */}
-        <motion.header
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="border-b border-border/50 backdrop-blur-sm sticky top-0 z-20"
-        >
-          <div className="container py-6 flex items-center justify-between">
-            <button
-              onClick={() => setLocation("/")}
-              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group"
-            >
-              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-              <span>Voltar</span>
-            </button>
-            <h1 className="text-2xl font-bold">ASTROBET</h1>
-            <div className="w-24" />
-          </div>
-        </motion.header>
 
         {/* Main Content */}
         <motion.section
@@ -128,6 +110,14 @@ export default function Checkout() {
               <p className="text-muted-foreground text-lg">
                 Complete seus dados para acessar o <strong className="text-foreground">Bot ASTROBET</strong>.
               </p>
+            </motion.div>
+
+            {/* Mascot Welcome */}
+            <motion.div
+              variants={itemVariants}
+              className="flex justify-center mb-8"
+            >
+              <Mascot size="md" animate={true} />
             </motion.div>
 
             {/* Checkout Container */}
