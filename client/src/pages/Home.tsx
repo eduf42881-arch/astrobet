@@ -7,8 +7,10 @@
 
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { useLocation } from "wouter";
 
 export default function Home() {
+  const [, setLocation] = useLocation();
   const heroImageUrl = "https://private-us-east-1.manuscdn.com/sessionFile/zAcjMHFXwh1XqC5QySyYNK/sandbox/pt1MqexPEey6Qo6TsSeTNs-img-1_1770261210000_na1fn_YXN0cm9iZXQtaGVyby1iZw.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvekFjak1IRlh3aDFYcUM1UXlTeVlOSy9zYW5kYm94L3B0MU1xZXhQRWV5NlFvNlRzU2VUTnMtaW1nLTFfMTc3MDI2MTIxMDAwMF9uYTFmbl9ZWE4wY205aVpYUXRhR1Z5YnkxaVp3LnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=fM9JjGEWIisKrHgOIqj1Xxw2V~t8~Quckw8k1rAStrKii0kS1Zr4xb6s2uzkyymS99Wy7Dqgc4m0~hlLmwtNpYMjZb8IrH6zYoWh51Ob5Kfe~a9fLAUiEAk-XVTDAyuZ1CTryp5LBMPhGRpMWsKPdRTO1suTBjPDU6YA6n38mqYT4I9f23p9Fo5WmRrPIN5lVDr0ED-Z-sGNlyep9XU3a1uLUFQu~wmMXak9dMYSu~vyGLXK2BZ0HxNTIwU1k~Xj~ruQVo7isWY~7J~yKw5EdItbIIzbVi5yj3D3p7s7KHr9PCyxjRtLd1DSTYOJ2iyvxkMTNFm9jUQrW1SquopqLA__";
   
   const botImageUrl = "https://private-us-east-1.manuscdn.com/sessionFile/zAcjMHFXwh1XqC5QySyYNK/sandbox/pt1MqexPEey6Qo6TsSeTNs-img-2_1770261196000_na1fn_YXN0cm9iZXQtYm90LXZpc3VhbA.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvekFjak1IRlh3aDFYcUM1UXlTeVlOSy9zYW5kYm94L3B0MU1xZXhQRWV5NlFvNlRzU2VUTnMtaW1nLTJfMTc3MDI2MTE5NjAwMF9uYTFmbl9ZWE4wY205aVpYUXRZbTkwTFhacGMzVmhiQS5wbmc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xOTIwLGhfMTkyMC9mb3JtYXQsd2VicC9xdWFsaXR5LHFfODAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg3NjE2MDB9fX1dfQ__&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=CUTukGdKNk0jIFgQ7k8QGdDQAPk4rkmNE~XuutNL9d~r9Gc46JHAY4g--kNV7MbOb-CCZAcg9j~2hmBbdDokugVkkHLM3Gte8mDgWNDLCOB9nheK2hY-N7SJsfJ64VdKlK1sRA6DdV0tPugSxuWOrG1P9EqQ2Z7vg0ikeuLSdRIa~8VXKlHg~3P990oYPekQpmEHghV3xSc9-iZ-S3peh6oO~8YZZlmwpdHsjxkPngwR3glzzUJq8XDwKdZFfqOAXKjYzSgs8EIj2~5ew4KnZoYT30OaHXqt3vJZMjyMzlvwTETmftZC3KCcYvWJeiJu7nN5s1gM8Hxer-znySs0gQ__";
@@ -104,6 +106,7 @@ export default function Home() {
           <motion.div variants={itemVariants}>
             <Button
               size="lg"
+              onClick={() => setLocation("/checkout")}
               className="text-lg px-10 py-7 rounded-full font-bold shadow-[0_20px_50px_rgba(249,115,22,0.4)] hover:shadow-[0_25px_60px_rgba(249,115,22,0.6)] hover:scale-105 transition-all duration-300"
             >
               Começar agora
