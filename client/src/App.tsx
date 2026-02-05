@@ -1,6 +1,5 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Header from "@/components/Header";
 import Checkout from "@/pages/Checkout";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
@@ -24,7 +23,6 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
-          <Header />
           <Toaster />
           <Router />
         </TooltipProvider>

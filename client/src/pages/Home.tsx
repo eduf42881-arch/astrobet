@@ -6,7 +6,6 @@
 */
 
 import { Button } from "@/components/ui/button";
-import Mascot from "@/components/Mascot";
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
 
@@ -114,16 +113,6 @@ export default function Home() {
             </Button>
           </motion.div>
         </div>
-
-        {/* Mascot */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="absolute bottom-10 right-8 md:bottom-20 md:right-16"
-        >
-          <Mascot size="lg" animate={true} />
-        </motion.div>
 
         {/* Decorative geometric shapes */}
         <div className="absolute top-20 left-10 w-32 h-32 border-4 border-accent/20 rotate-45 rounded-2xl" />
